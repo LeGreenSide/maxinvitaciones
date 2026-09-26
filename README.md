@@ -12,6 +12,7 @@ Sitio de invitaciones digitales animadas para cumpleaños infantiles: catálogo 
 | **React 19** | Carruseles y componentes interactivos |
 | **Tailwind CSS 4** | Sistema de estilos |
 | **Remotion** | Render programático de los videos de muestra |
+| **Three.js** | Escena 3D de la arena del jefe |
 
 ## Qué incluye
 
@@ -20,6 +21,7 @@ Sitio de invitaciones digitales animadas para cumpleaños infantiles: catálogo 
 - **SEO técnico**: sitemap generado con `@astrojs/sitemap`, metadatos por página y datos estructurados JSON-LD en el layout base.
 - **Pagos**: flujo nacional e internacional, con integración de PayPal para compras desde el extranjero.
 - **Responsivo**, diseñado primero para móvil, que es desde donde llega la mayoría del tráfico.
+- **Arena del jefe en 3D** (`/arena-boss`): escena de Three.js con una isla flotante de vóxeles, lava, fuego, estandartes y partículas animadas. Se puede girar y hacer zoom con el mouse o los dedos; el código vive en `src/arena/`.
 
 ## Desarrollo
 
@@ -40,6 +42,7 @@ npm run dev
 ```
 src/
   components/   Componentes Astro e islas de React
+  arena/        Escena 3D de la arena del jefe (Three.js)
   data/         Catálogo de invitaciones y precios
   layouts/      Layout base con SEO, metadatos y JSON-LD
   pages/        Páginas del sitio
