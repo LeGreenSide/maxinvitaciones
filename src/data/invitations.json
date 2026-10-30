@@ -1,5 +1,15 @@
 [
   {
+    "id": "minecraft-benja",
+    "title": "Minecraft",
+    "description": "La invitación definitiva de Minecraft: ¡Del Nether al End! 🟩💥",
+    "category": "infantil",
+    "tipo": "completa",
+    "video": "/videos/minecraft-benja.mp4",
+    "poster": "/videos/minecraft-benja.jpg",
+    "bgColor": "#4d7154"
+  },
+  {
     "id": "pokemon-charizard",
     "title": "Pokémon Charizard",
     "description": "Charizard enciende la aventura: ¡a atraparlos todos!",
