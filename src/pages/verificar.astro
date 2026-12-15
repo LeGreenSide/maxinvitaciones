@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Verificar pago | Max Invitaciones" description="Comprueba un pago de PayPal hecho en Max Invitaciones.">
+	<meta name="robots" content="noindex" slot="head" />
+	<Header />
+	<main class="flex min-h-[60vh] flex-col items-center px-5 py-16">
+		<div class="flex w-full max-w-[520px] flex-col gap-6">
+			<h1 class="titular text-5xl">Verificar pago</h1>
+			<p class="text-[17px] text-tinta-2">
+				Pega el ID de pago de PayPal que llegó en el pedido. Lo consultamos directamente en PayPal, así que no se puede falsificar.
+			</p>
+			<form id="form-verificar" class="flex gap-2">
+				<input
+					id="id-pago"
+					name="id"
+					required
+					placeholder="Ej: 8AB12345CD678901E"
+					class="h-12 flex-1 rounded-xl border-[1.5px] border-tinta/15 bg-white px-3.5 text-[16px] uppercase outline-none focus:border-tinta/50"
+				/>
+				<button class="h-12 rounded-full bg-tinta px-6 font-semibold text-papel">Verificar</button>
+			</form>
+			<div id="resultado" class="hidden rounded-[20px] p-5 text-[16px] leading-relaxed" aria-live="polite"></div>
+		</div>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<script>
+	const form = document.getElementById("form-verificar") as HTMLFormElement;
+	const input = document.getElementById("id-pago") as HTMLInputElement;
+	const resultado = document.getElementById("resultado") as HTMLDivElement;
+
+	const mostrar = (ok: boolean, lineas: string[]) => {
+		resultado.className = `rounded-[20px] p-5 text-[16px] leading-relaxed ${ok ? "bg-[#e3f6ea] text-[#0b6b37]" : "bg-[#fde4ea] text-[#a3173b]"}`;
+		resultado.replaceChildren(
+			...lineas.map((l, i) => {
+				const p = document.createElement("p");
+				p.textContent = l;
+				if (i === 0) p.className = "text-[20px] font-bold";
+				return p;
+			}),
+		);
+	};
+
+	const verificar = async (id: string) => {
+		mostrar(true, ["Consultando PayPal…"]);
+		try {
+			const r = await fetch(`/api/paypal/verificar?id=${encodeURIComponent(id)}`);
+			const d = await r.json();
+			if (!r.ok) return mostrar(false, ["✗ " + (d.error ?? "No se pudo verificar")]);
+			if (!d.pagado) return mostrar(false, ["✗ Pago no completado", `Estado en PayPal: ${d.estado}`]);
+			const fecha = d.fecha ? new Date(d.fecha).toLocaleString("es-CL") : "";
+			mostrar(d.montoCorrecto, [
+				d.montoCorrecto ? "✓ Pago confirmado" : "⚠ Pago con un monto distinto al precio",
+				`Monto: ${d.moneda} ${d.monto}`,
+				`Diseño: ${d.diseno ?? "desconocido"}`,
+				fecha && `Fecha: ${fecha}`,
+				`ID: ${d.id}`,
+				d.pruebas ? "Modo de prueba (sandbox): no es dinero real." : "",
+			].filter(Boolean) as string[]);
+		} catch {
+			mostrar(false, ["✗ No se pudo conectar. Intenta de nuevo."]);
+		}
+	};
+
+	form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		const id = input.value.trim().toUpperCase();
+		history.replaceState(null, "", `?id=${id}`);
+		verificar(id);
+	});
+
+	const inicial = new URLSearchParams(location.search).get("id");
+	if (inicial) {
+		input.value = inicial;
+		verificar(inicial.toUpperCase());
+	}
+</script>

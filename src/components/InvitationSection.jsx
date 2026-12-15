@@ -247,7 +247,9 @@ const InvitationSection = ({
                         invitationTitle={data.title}
                         tipoInvitacion={mensaje}
                         pedido={{
+                            id: data.id,
                             titulo: data.title,
+                            precioUSD: precio ? precio.precioUSD : null,
                             rubro: data.rubro,
                             precio: precio ? precio.precio : null,
                             mensaje,

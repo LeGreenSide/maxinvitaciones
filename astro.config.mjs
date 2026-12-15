@@ -10,7 +10,7 @@ const SITE_URL = 'https://www.maxinvitaciones.cl';
 
 export default defineConfig({
   site: SITE_URL,
-  integrations: [react(), sitemap()],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/verificar') })],
 
   vite: {
     plugins: [tailwindcss()]
