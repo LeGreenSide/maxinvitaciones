@@ -1,6 +1,51 @@
 [
   {
+    "id": "revelacion-osito-aviador",
+    "rubro": "revelacion-de-sexo",
+    "title": "Osito aviador",
+    "description": "Una caja secreta, globos rosa y celeste y un osito piloto que guarda la sorpresa.",
+    "category": "tierno",
+    "tipo": "dulceEspera",
+    "video": "/videos/revelacion-osito-aviador.mp4",
+    "poster": "/videos/revelacion-osito-aviador.jpg",
+    "bgColor": "#8fb6bf"
+  },
+  {
+    "id": "revelacion-pajarito-sabe",
+    "rubro": "revelacion-de-sexo",
+    "title": "Un pajarito sabe",
+    "description": "Una ilustración de cuento bajo la luna: ven a descubrir si es niña o niño.",
+    "category": "ilustrado",
+    "tipo": "dulceEspera",
+    "video": "/videos/revelacion-pajarito-sabe.mp4",
+    "poster": "/videos/revelacion-pajarito-sabe.jpg",
+    "bgColor": "#142060"
+  },
+  {
+    "id": "baby-shower-conejita-jardin",
+    "rubro": "baby-shower",
+    "title": "Conejita en el jardín",
+    "description": "En nuestro jardín florece una ilusión: flores, mariposas y una conejita tierna.",
+    "category": "tierno",
+    "tipo": "dulceEspera",
+    "video": "/videos/baby-shower-conejita-jardin.mp4",
+    "poster": "/videos/baby-shower-conejita-jardin.jpg",
+    "bgColor": "#e8c4cc"
+  },
+  {
+    "id": "baby-shower-osito-luna",
+    "rubro": "baby-shower",
+    "title": "Osito de la luna",
+    "description": "Un angelito viene en camino: un osito, la luna y estrellas sobre la cuna.",
+    "category": "tierno",
+    "tipo": "dulceEspera",
+    "video": "/videos/baby-shower-osito-luna.mp4",
+    "poster": "/videos/baby-shower-osito-luna.jpg",
+    "bgColor": "#1f4a55"
+  },
+  {
     "id": "minecraft-benja",
+    "rubro": "cumpleanos",
     "title": "Minecraft",
     "description": "La invitación definitiva de Minecraft: ¡Del Nether al End! 🟩💥",
     "category": "infantil",
@@ -11,6 +56,7 @@
   },
   {
     "id": "pokemon-charizard",
+    "rubro": "cumpleanos",
     "title": "Pokémon Charizard",
     "description": "Charizard enciende la aventura: ¡a atraparlos todos!",
     "category": "infantil",
@@ -21,6 +67,7 @@
   },
   {
     "id": "piratas-marcelino",
+    "rubro": "cumpleanos",
     "title": "Coquimbo Unido",
     "description": "¡Cumplen los piratas más buscados del Caribe!",
     "category": "futbol",
@@ -31,6 +78,7 @@
   },
   {
     "id": "hello-kitty",
+    "rubro": "cumpleanos",
     "title": "Hello Kitty",
     "description": "¡Una fiesta adorable está por comenzar!",
     "category": "infantil",
@@ -41,6 +89,7 @@
   },
   {
     "id": "spiderman",
+    "rubro": "cumpleanos",
     "title": "Spider-Man",
     "description": "El sentido arácnido está en alerta.",
     "category": "superheroes",
@@ -51,6 +100,7 @@
   },
   {
     "id": "bluey",
+    "rubro": "cumpleanos",
     "title": "Bluey",
     "description": "Prepárate para jugar: correr, saltar y festejar a lo grande.",
     "category": "infantil",
@@ -61,6 +111,7 @@
   },
   {
     "id": "colo-colo",
+    "rubro": "cumpleanos",
     "title": "Colo-Colo",
     "description": "Más que un club, una pasión: el albo más chico cumple.",
     "category": "futbol",
@@ -71,6 +122,7 @@
   },
   {
     "id": "gabby",
+    "rubro": "cumpleanos",
     "title": "Gabby y la Casa de Muñecas",
     "description": "Todo el mundo de Gabby para invitar a celebrar.",
     "category": "infantil",
@@ -81,6 +133,7 @@
   },
   {
     "id": "real-madrid",
+    "rubro": "cumpleanos",
     "title": "Real Madrid",
     "description": "¡Hala Madrid! Eres parte del equipo.",
     "category": "futbol",
@@ -91,6 +144,7 @@
   },
   {
     "id": "blaze",
+    "rubro": "cumpleanos",
     "title": "Blaze and the Monster Machines",
     "description": "¡Motor a fondo para celebrar!",
     "category": "infantil",
@@ -101,6 +155,7 @@
   },
   {
     "id": "kpop-martina",
+    "rubro": "cumpleanos",
     "title": "KPop Demon Hunters",
     "description": "Luces de escenario y caza de demonios para celebrar.",
     "category": "superheroes",
@@ -111,6 +166,7 @@
   },
   {
     "id": "ucatolica",
+    "rubro": "cumpleanos",
     "title": "Universidad Católica",
     "description": "Cruzado por siempre: el peque cruzado cumple.",
     "category": "futbol",
@@ -121,6 +177,7 @@
   },
   {
     "id": "plim-plim",
+    "rubro": "cumpleanos",
     "title": "Plim Plim",
     "description": "Una fiesta mágica está por empezar.",
     "category": "infantil",
@@ -131,6 +188,7 @@
   },
   {
     "id": "udechile",
+    "rubro": "cumpleanos",
     "title": "Universidad de Chile",
     "description": "Ser de la U no se explica, se siente.",
     "category": "futbol",

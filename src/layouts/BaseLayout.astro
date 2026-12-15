@@ -1,26 +1,39 @@
 ---
 import "../styles/global.css";
 import BackgroundDecor from "../components/BackgroundDecor.astro";
+import OrderDialog from "../components/OrderDialog.jsx";
+import { RUBROS } from "../data/rubros.js";
+
+const camposPorRubro = Object.fromEntries(
+    RUBROS.map((r) => [r.slug, { campos: r.campos }]),
+);
 
 interface Props {
     title?: string;
     description?: string;
     image?: string;
+    tema?: { papel: string; papelCalido: string; acento: string };
 }
 
 const {
-    title = "Invitaciones digitales para cumpleaños | Max Invitaciones",
-    description = "Elige tu invitación digital animada y la personalizamos con los datos del cumpleaños. Podemos ilustrar al cumpleañero desde su foto. Te llega por WhatsApp.",
+    title = "Invitaciones digitales animadas | Max Invitaciones",
+    description = "Invitaciones digitales animadas para cumpleaños, revelación de sexo y baby shower. Las personalizamos con tus datos y te llegan por WhatsApp.",
     image = "/max_invi.png",
+    tema,
 } = Astro.props;
+
+const estiloTema = tema
+    ? `--color-papel: ${tema.papel}; --color-papel-calido: ${tema.papelCalido}; --color-acento: ${tema.acento};`
+    : undefined;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth" style={estiloTema}>
     <head>
+        <slot name="head" />
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="description" content={description} />
@@ -29,7 +42,7 @@ const ogImageURL = new URL(image, Astro.site);
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#faf4ea" />
+        <meta name="theme-color" content={tema?.papel ?? "#faf4ea"} />
 
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -64,6 +77,7 @@ const ogImageURL = new URL(image, Astro.site);
     </head>
     <body class="bg-papel text-tinta antialiased">
         <BackgroundDecor />
+        <OrderDialog rubros={camposPorRubro} client:idle />
         <div class="relative z-10">
             <slot />
         </div>

@@ -1,0 +1,33 @@
+---
+import { TESTIMONIOS } from "../data/preguntas.js";
+---
+
+{
+    TESTIMONIOS.length > 0 && (
+        <section id="testimonios" class="scroll-mt-6 px-5 py-14 sm:px-8 md:py-18 lg:px-20">
+            <h2 class="titular mb-8 text-4xl md:text-5xl lg:text-[54px]">
+                Lo que dicen nuestras clientas
+            </h2>
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {TESTIMONIOS.map((t) =>
+                    t.imagen ? (
+                        <img
+                            src={t.imagen}
+                            alt={t.alt ?? "Mensaje de una clienta"}
+                            loading="lazy"
+                            class="w-full rounded-[20px] shadow-[0_10px_30px_rgba(26,21,51,0.12)]"
+                        />
+                    ) : (
+                        <figure class="flex flex-col gap-4 rounded-[20px] bg-white/70 p-6 ring-1 ring-tinta/8">
+                            <blockquote class="text-[16px] leading-relaxed">“{t.texto}”</blockquote>
+                            <figcaption class="mt-auto text-[14px] text-tinta-2">
+                                <strong class="text-tinta">{t.nombre}</strong>
+                                {t.evento && ` · ${t.evento}`}
+                            </figcaption>
+                        </figure>
+                    ),
+                )}
+            </div>
+        </section>
+    )
+}

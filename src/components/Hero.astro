@@ -1,19 +1,25 @@
 ---
 import { existsSync } from "node:fs";
 import HeroCarousel from "./HeroCarousel.jsx";
-import invitations from "../data/invitations.json";
+import { buscarInvitacion } from "../data/rubros.js";
 
-const ids =["plim-plim", "real-madrid", "kpop-martina"];
+interface Props {
+    etiqueta: string;
+    titular: { antes: string; palabra: string; despues: string };
+    bajada: string;
+    destacadas: string[];
+    puntos: string[];
+    cta: { href: string; texto: string };
+    rubroActual?: string;
+}
+
+const { etiqueta, titular, bajada, destacadas: ids, puntos, cta, rubroActual } =
+    Astro.props;
 
 const destacadas = ids.map((id) => {
-    const invitacion = invitations.find((inv) => inv.id === id);
-    if (!invitacion) {
-        throw new Error(
-            `Hero: no existe la invitación "${id}" en invitations.json`,
-        );
-    }
+    const invitacion = buscarInvitacion(id);
 
-    const liviano =invitacion.video.replace(/\.mp4$/, "-hero.mp4");
+    const liviano = invitacion.video.replace(/\.mp4$/, "-hero.mp4");
     if (!existsSync(`public${liviano}`)) {
         throw new Error(
             `Hero: falta public${liviano}. Genéralo con ffmpeg: ` +
@@ -21,9 +27,13 @@ const destacadas = ids.map((id) => {
         );
     }
 
-    return { ...invitacion, video: liviano };
-});
+    const href =
+        invitacion.rubro === rubroActual
+            ? `#inv-${invitacion.id}`
+            : invitacion.href;
 
+    return { ...invitacion, video: liviano, href };
+});
 ---
 
 <section
@@ -59,30 +69,34 @@ const destacadas = ids.map((id) => {
                         d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"
                     ></path>
                 </svg>
-                Invitaciones digitales animadas
+                {etiqueta}
             </span>
 
             <h1
                 class="titular max-w-[700px] text-balance text-5xl sm:text-6xl lg:text-7xl xl:text-[88px]"
             >
-                Tu cumple merece una invitación que se <span
+                {titular.antes}{" "}<span
                     class="mueve"
-                    aria-label="mueva"
+                    aria-label={titular.palabra}
                     >{
-                        "mueva".split("").map((letra, i) => (
+                        titular.palabra.split("").map((letra, i) => (
                             <span aria-hidden="true" style={`--i: ${i}`}>
                                 {letra}
                             </span>
                         ))
                     }</span
-                >.
+                >{titular.despues}
             </h1>
         </div>
 
         <div
             class="order-2 lg:order-3 lg:col-start-2 lg:row-start-1 lg:row-span-2"
         >
-            <HeroCarousel items={destacadas} client:load />
+            {destacadas.length > 0 ? (
+                <HeroCarousel items={destacadas} client:load />
+            ) : (
+                <slot name="visual" />
+            )}
         </div>
 
         <div
@@ -91,17 +105,15 @@ const destacadas = ids.map((id) => {
             <p
                 class="order-2 max-w-[560px] text-pretty text-[17px] leading-relaxed text-tinta/70 md:text-[19px] lg:order-1"
             >
-                Eliges la que más te gusta y
-                personalizamos el nombre, ilustraciones, la fecha y los detalles del cumple.
-                Te llega lista para reenviar por WhatsApp.
+                {bajada}
             </p>
 
             <div class="order-1 flex flex-col gap-3 self-center sm:flex-row sm:items-center lg:order-2 lg:self-start">
                 <a
-                    href="#invitaciones"
+                    href={cta.href}
                     class="group flex h-14 items-center justify-center gap-2.5 rounded-full bg-tinta px-8 text-[17px] font-semibold text-papel shadow-[0_6px_18px_rgba(26,21,51,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2350] hover:shadow-[0_12px_26px_rgba(26,21,51,0.32)]"
                 >
-                    Ver invitaciones
+                    {cta.texto}
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
@@ -121,11 +133,18 @@ const destacadas = ids.map((id) => {
             <ul
                 class="order-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-tinta-2"
             >
-                <li>Personalizamos textos, datos e ilustraciones</li>
-                <li class="hidden sm:block" aria-hidden="true">·</li>
-                <li>Te llega por WhatsApp</li>
-                <li class="hidden sm:block" aria-hidden="true">·</li>
-                <li>Lista para reenviar</li>
+                {
+                    puntos.map((punto, i) => (
+                        <>
+                            {i > 0 && (
+                                <li class="hidden sm:block" aria-hidden="true">
+                                    ·
+                                </li>
+                            )}
+                            <li>{punto}</li>
+                        </>
+                    ))
+                }
             </ul>
         </div>
     </div>

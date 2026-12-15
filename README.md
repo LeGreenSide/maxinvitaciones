@@ -35,16 +35,34 @@ npm run dev
 | `npm run preview` | Sirve la build de producción localmente |
 | `npm run mockups` | Renderiza los mockups de muestra con Remotion |
 
+## Pagos con PayPal
+
+El Worker `worker/index.js` atiende las rutas `/api/paypal/*` y deja el resto al sitio estático de `dist/`.
+El precio de cada pago se calcula en el servidor a partir del id del diseño (`src/data/invitations.json` y `src/data/pricing.js`),
+y `/verificar?id=<ID>` consulta un pago directamente en PayPal.
+
+Configura en Cloudflare (Workers & Pages → maxinvitaciones → Settings → Variables and Secrets), marcando **Production** y **Previews**:
+
+| Variable | Valor |
+|---|---|
+| `PAYPAL_CLIENT_ID` | Client ID de la app REST de PayPal |
+| `PAYPAL_CLIENT_SECRET` | Secret de la misma app (siempre como Secret) |
+| `PAYPAL_ENV` | `sandbox` para pruebas, `live` para cobrar |
+
+Sin estas variables, el formulario de pedido funciona sin el paso de pago. Las vistas previas toman las variables
+al publicarse, así que después de cambiarlas hace falta una nueva publicación para verlas ahí.
+
 ## Estructura
 
 ```
 src/
   components/   Componentes Astro e islas de React
-  data/         Catálogo de invitaciones y precios
+  data/         Catálogo, rubros, precios, contacto y preguntas frecuentes
   layouts/      Layout base con SEO, metadatos y JSON-LD
   pages/        Páginas del sitio
   styles/       Estilos globales
 public/         Videos, pósters e imágenes del catálogo
+worker/         Worker de Cloudflare con la API de pagos de PayPal
 remotion/       Composiciones de Remotion para los videos de muestra
 scripts/        Script de render de mockups
 ```

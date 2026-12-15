@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Preguntas from "../components/Preguntas.astro";
+import Testimonios from "../components/Testimonios.astro";
+import Footer from "../components/Footer.astro";
+import InvitationsList from "../components/InvitationsList.jsx";
+import { RUBROS, CATEGORIAS, invitacionesDe } from "../data/rubros.js";
+import { PRECIOS } from "../data/pricing.js";
+
+export function getStaticPaths() {
+	return RUBROS.map((rubro) => ({ params: { rubro: rubro.slug }, props: { rubro } }));
+}
+
+const { rubro } = Astro.props;
+const items = invitacionesDe(rubro.slug);
+const precio = PRECIOS[rubro.tarifas[0]];
+
+const vacio = {
+	titulo: "Estamos preparando los primeros diseños",
+	texto: `Mientras tanto, cuéntanos tu idea (colores, temática, nombres) y te hacemos una invitación a medida por ${precio.precio}.`,
+	mensaje: `Hola! Quiero una ${rubro.mensaje} 🎉`,
+};
+---
+
+<BaseLayout
+	title={rubro.seo.title}
+	description={rubro.seo.description}
+	tema={rubro.tema}
+>
+	<Header actual={rubro.slug} />
+	<main>
+		<Hero
+			etiqueta={rubro.etiqueta}
+			titular={rubro.titular}
+			bajada={rubro.bajada}
+			destacadas={rubro.destacadas}
+			puntos={rubro.personaliza}
+			cta={{ href: "#invitaciones", texto: items.length > 0 ? "Ver diseños" : "Pedir el mío" }}
+			rubroActual={rubro.slug}
+		>
+			<div
+				slot="visual"
+				class="relative mx-auto flex aspect-square w-full max-w-[420px] items-center justify-center rounded-[40px]"
+				style={`background: radial-gradient(circle at 50% 40%, ${rubro.color}55, ${rubro.color}22 70%);`}
+			>
+				<img
+					src="/mascotas/smile.png"
+					alt=""
+					width="256"
+					height="256"
+					class="h-44 w-44 sm:h-56 sm:w-56"
+				/>
+				<span
+					class="absolute bottom-8 rounded-full bg-tinta px-4 py-2 text-[15px] font-semibold text-papel"
+				>
+					{precio.precio} · Diseños a pedido
+				</span>
+			</div>
+		</Hero>
+
+		<section
+			id="invitaciones"
+			class="scroll-mt-6 px-5 py-14 sm:px-8 md:py-18 lg:px-20"
+		>
+			<InvitationsList
+				items={items}
+				titulo={rubro.tituloCatalogo}
+				tarifas={rubro.tarifas}
+				categorias={CATEGORIAS}
+				alt={rubro.alt}
+				mensaje={rubro.mensaje}
+				vacio={vacio}
+				concepto={`${rubro.nombreLargo.replace(/^Invitaciones/, 'Invitación')} - Max Invitaciones`}
+				client:load
+			/>
+		</section>
+		<HowItWorks />
+		<Testimonios />
+		<Preguntas />
+	</main>
+	<Footer />
+</BaseLayout>

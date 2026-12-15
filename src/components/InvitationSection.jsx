@@ -16,7 +16,11 @@ const formatTime = (seconds) => {
     return `${m}:${String(s).padStart(2, '0')}`;
 };
 
-const InvitationSection = ({ data }) => {
+const InvitationSection = ({
+    data,
+    alt = 'Invitación de cumpleaños',
+    mensaje = 'invitación de cumpleaños',
+}) => {
     const videoRef = useRef(null);
     const containerRef = useRef(null);
     const [isPlaying, setIsPlaying] = useState(false);
@@ -164,7 +168,7 @@ const InvitationSection = ({ data }) => {
 
             <img
                 src={data.poster}
-                alt={`Invitación de cumpleaños ${data.title} animada`}
+                alt={`${alt} ${data.title} animada`}
                 width="720"
                 height="1280"
                 className={`pointer-events-none absolute inset-0 block h-full w-full object-cover transition-opacity duration-300 ${
@@ -241,6 +245,15 @@ const InvitationSection = ({ data }) => {
                     )}
                     <WhatsAppButton
                         invitationTitle={data.title}
+                        tipoInvitacion={mensaje}
+                        pedido={{
+                            id: data.id,
+                            titulo: data.title,
+                            precioUSD: precio ? precio.precioUSD : null,
+                            rubro: data.rubro,
+                            precio: precio ? precio.precio : null,
+                            mensaje,
+                        }}
                         detalle={precio ? precio.precio : null}
                         compact
                         className="w-full justify-center @min-[12rem]:w-auto"
