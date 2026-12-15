@@ -44,16 +44,14 @@ const InvitationsList = ({
                 className="text-[15px] leading-snug text-tinta-2 sm:text-[16px]"
               >
                 <span className="font-bold text-tinta">{tarifa.precio}</span>{' '}
+                <span className="text-tinta-2/80">({tarifa.precioUSD})</span>{' '}
                 {tarifa.resumen}
               </li>
             );
           })}
         </ul>
 
-        <PagoPaypal
-        montoUSD={tarifas.length === 1 ? PRECIOS[tarifas[0]].valorUSD : undefined}
-        concepto={concepto}
-      />
+        <PagoPaypal tarifas={tarifas.map((t) => PRECIOS[t])} concepto={concepto} />
       </div>
 
       {presentes.length > 1 && (

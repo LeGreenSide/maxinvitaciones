@@ -15,11 +15,15 @@ export const PRECIOS = {
         etiqueta: 'Invitación',
         valor: 3000,
         precio: '$3.000',
-        precioUSD: 'USD 3',
-        valorUSD: 3,
-        resumen: 'Cualquier diseño, personalizado con tus datos. Desde fuera de Chile, USD 3.',
+        resumen: 'Cualquier diseño, personalizado con tus datos.',
     },
 };
+
+// Fuera de Chile se cobra 1 dólar por cada $1.000 CLP.
+for (const tarifa of Object.values(PRECIOS)) {
+    tarifa.valorUSD = tarifa.valor / 1000;
+    tarifa.precioUSD = `USD ${tarifa.valorUSD}`;
+}
 
 export const MONEDA = 'CLP';
 
