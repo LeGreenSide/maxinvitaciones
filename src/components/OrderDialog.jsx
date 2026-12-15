@@ -173,6 +173,9 @@ const OrderDialog = ({ rubros }) => {
   const enviar = (e) => {
     e.preventDefault();
     window.open(linkWhatsApp(mensaje), '_blank', 'noopener');
+    // El pago ya va en el mensaje: se olvida para que un pedido nuevo no aparezca como pagado.
+    sessionStorage.removeItem(`pago-${pedido.id}`);
+    setPago(null);
     cerrar();
   };
 
