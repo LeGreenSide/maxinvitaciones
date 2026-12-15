@@ -1,9 +1,7 @@
-import { PAYPAL, linkWhatsApp } from '../data/contacto.js';
+import { linkPaypal } from '../data/contacto.js';
 
-const PagoPaypal = () => {
-  const href = PAYPAL
-    ? PAYPAL
-    : linkWhatsApp('Hola! Estoy fuera de Chile y quiero pagar mi invitación con PayPal 🌎');
+const PagoPaypal = ({ montoUSD, concepto }) => {
+  const href = linkPaypal({ montoUSD, concepto });
 
   return (
     <a
@@ -21,7 +19,7 @@ const PagoPaypal = () => {
         ¿Estás fuera de Chile?
         <br />
         <span className="underline decoration-tinta/25 underline-offset-4 group-hover:decoration-tinta">
-          Paga con{' '}
+          Paga{montoUSD ? ` USD ${montoUSD}` : ''} con{' '}
           <span className="font-extrabold italic whitespace-nowrap">
             <span className="text-[#003087]">Pay</span>
             <span className="text-[#0070ba]">Pal</span>

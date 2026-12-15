@@ -15,6 +15,7 @@ const InvitationsList = ({
   alt,
   mensaje,
   vacio,
+  concepto,
 }) => {
   const [filtro, setFiltro] = useState(TODAS);
 
@@ -49,7 +50,10 @@ const InvitationsList = ({
           })}
         </ul>
 
-        <PagoPaypal />
+        <PagoPaypal
+        montoUSD={tarifas.length === 1 ? PRECIOS[tarifas[0]].valorUSD : undefined}
+        concepto={concepto}
+      />
       </div>
 
       {presentes.length > 1 && (

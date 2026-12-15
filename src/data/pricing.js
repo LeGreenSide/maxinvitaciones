@@ -16,6 +16,7 @@ export const PRECIOS = {
         valor: 3000,
         precio: '$3.000',
         precioUSD: 'USD 3',
+        valorUSD: 3,
         resumen: 'Cualquier diseño, personalizado con tus datos. Desde fuera de Chile, USD 3.',
     },
 };
