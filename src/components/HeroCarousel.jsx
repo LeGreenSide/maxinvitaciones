@@ -87,7 +87,7 @@ const HeroCarousel = ({ items }) => {
         return (
           <a
             key={item.id}
-            href={`#inv-${item.id}`}
+            href={item.href ?? `#inv-${item.id}`}
             onClick={irAlFrente}
             aria-label={
               alFrente

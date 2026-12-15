@@ -1,0 +1,83 @@
+---
+import { RUBROS, invitacionesDe } from "../data/rubros.js";
+import { PRECIOS } from "../data/pricing.js";
+
+const PORTADAS: Record<string, string[]> = {
+    cumpleanos: ["bluey", "spiderman", "minecraft-benja"],
+    "revelacion-de-sexo": ["revelacion-osito-aviador", "revelacion-pajarito-sabe"],
+    "baby-shower": [],
+};
+
+const tarjetas = RUBROS.map((r) => {
+    const items = invitacionesDe(r.slug);
+    const posters = (PORTADAS[r.slug] ?? [])
+        .map((id) => items.find((i) => i.id === id)?.poster)
+        .filter(Boolean);
+    const desde = Math.min(...r.tarifas.map((t) => PRECIOS[t].valor));
+    const precio = Object.values(PRECIOS).find((p) => p.valor === desde)?.precio;
+    return { ...r, posters, cantidad: items.length, precio };
+});
+---
+
+<section id="rubros" class="scroll-mt-6 px-5 py-12 sm:px-8 md:py-16 lg:px-20">
+    <h2 class="titular mb-8 text-4xl md:text-5xl lg:text-[54px]">
+        ¿Qué estás celebrando?
+    </h2>
+
+    <div class="grid gap-5 md:grid-cols-3">
+        {
+            tarjetas.map((t) => (
+                <a
+                    href={`/${t.slug}`}
+                    class="group flex flex-col overflow-hidden rounded-[26px] bg-white/70 shadow-[0_10px_30px_rgba(26,21,51,0.10)] ring-1 ring-tinta/5 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(26,21,51,0.18)]"
+                >
+                    <div
+                        class="relative flex h-[220px] items-end justify-center gap-3 overflow-hidden px-6 pt-6 sm:h-[260px]"
+                        style={`background: linear-gradient(160deg, ${t.color}33, ${t.color}88);`}
+                    >
+                        {t.posters.length > 0 ? (
+                            t.posters.map((src, i) => (
+                                <img
+                                    src={src}
+                                    alt=""
+                                    width="720"
+                                    height="1280"
+                                    loading="lazy"
+                                    class="w-[34%] max-w-[130px] translate-y-6 rounded-2xl shadow-[0_12px_28px_rgba(26,21,51,0.28)] transition-transform duration-300 group-hover:translate-y-3"
+                                    style={`rotate: ${(i - (t.posters.length - 1) / 2) * 6}deg;`}
+                                />
+                            ))
+                        ) : (
+                            <div class="flex h-full flex-col items-center justify-center gap-3 pb-6 text-center">
+                                <img
+                                    src="/mascotas/smile.png"
+                                    alt=""
+                                    width="128"
+                                    height="128"
+                                    loading="lazy"
+                                    class="h-24 w-24"
+                                />
+                                <span class="rounded-full bg-tinta px-3.5 py-1.5 text-[13px] font-semibold text-papel">
+                                    Diseños a pedido
+                                </span>
+                            </div>
+                        )}
+                    </div>
+
+                    <div class="flex flex-1 flex-col gap-2 px-6 py-5">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="titular text-2xl">{t.nombre}</h3>
+                            <span class="whitespace-nowrap text-[15px] font-bold tabular-nums">
+                                desde {t.precio}
+                            </span>
+                        </div>
+                        <p class="text-[15px] leading-snug text-tinta-2">{t.tarjeta}</p>
+                        <span class="mt-auto pt-2 text-[15px] font-semibold text-acento-rosa">
+                            {t.cantidad > 0 ? `Ver ${t.cantidad} diseños →` : "Pedir el mío →"}
+                        </span>
+                    </div>
+                </a>
+            ))
+        }
+    </div>
+</section>

@@ -2,22 +2,84 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
+import RubroCards from "../components/RubroCards.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import Footer from "../components/Footer.astro";
-import InvitationsList from "../components/InvitationsList.jsx";
+import InvitationSection from "../components/InvitationSection.jsx";
+import { buscarInvitacion, rubroDe } from "../data/rubros.js";
+
+const destacadas = [
+	"revelacion-osito-aviador",
+	"minecraft-benja",
+	"pokemon-charizard",
+	"revelacion-pajarito-sabe",
+	"real-madrid",
+].map((id) => {
+	const inv = buscarInvitacion(id);
+	const rubro = rubroDe(inv.rubro);
+	return { inv, alt: rubro.alt, mensaje: rubro.mensaje };
+});
 ---
 
-<BaseLayout>
+<BaseLayout
+	title="Invitaciones digitales animadas para cumpleaños, revelación de sexo y baby shower | Max Invitaciones"
+	description="Invitaciones digitales animadas para cumpleaños, revelación de sexo y baby shower. Las personalizamos con tus datos y te llegan por WhatsApp, listas para reenviar."
+>
 	<Header />
 	<main>
-		<Hero />
+		<Hero
+			etiqueta="Invitaciones digitales animadas"
+			titular={{
+				antes: "Tu celebración merece una invitación que se",
+				palabra: "mueva",
+				despues: ".",
+			}}
+			bajada="Cumpleaños, revelaciones de sexo y baby showers. Eliges el diseño, lo personalizamos con tus datos y te llega listo para reenviar por WhatsApp."
+			destacadas={["revelacion-osito-aviador", "real-madrid", "revelacion-pajarito-sabe"]}
+			puntos={["Personalizamos textos, datos e ilustraciones", "Te llega por WhatsApp", "Lista para reenviar"]}
+			cta={{ href: "#rubros", texto: "¿Qué estás celebrando?" }}
+		/>
+
+		<RubroCards />
+
 		<section
 			id="invitaciones"
-			class="scroll-mt-6 px-5 py-14 sm:px-8 md:py-18 lg:px-20"
+			class="scroll-mt-6 px-5 pb-14 sm:px-8 md:pb-18 lg:px-20"
 		>
-			<InvitationsList client:load />
+			<div class="mb-6 flex flex-col gap-2">
+				<h2 class="titular text-4xl md:text-5xl lg:text-[54px]">
+					Lo más pedido
+				</h2>
+				<p class="text-[17px] text-tinta-2">
+					Dale play a una invitación para verla en movimiento.
+				</p>
+			</div>
+			<div
+				class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5"
+			>
+				{
+					destacadas.map(({ inv, alt, mensaje }) => (
+						<InvitationSection
+							data={inv}
+							alt={alt}
+							mensaje={mensaje}
+							client:visible
+						/>
+					))
+				}
+			</div>
 		</section>
+
 		<HowItWorks />
 	</main>
 	<Footer />
+
+	<script is:inline>
+		// Los links antiguos (/#inv-bluey) apuntan a diseños que ahora viven en su página de rubro.
+		(function () {
+			var hash = window.location.hash;
+			if (!/^#inv-/.test(hash) || document.getElementById(hash.slice(1))) return;
+			window.location.replace("/cumpleanos" + hash);
+		})();
+	</script>
 </BaseLayout>

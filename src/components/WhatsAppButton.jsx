@@ -1,15 +1,19 @@
 const WhatsAppButton = ({
   invitationTitle,
   detalle,
+  tipoInvitacion = 'invitación',
+  mensajeLibre,
   fullWidth = false,
   compact = false,
   label,
   className = '',
 }) => {
   const phoneNumber = '56987401906';
-  const message = invitationTitle
-    ? `Hola! Quiero la invitación de "${invitationTitle}"${detalle ? ` (${detalle})` : ''} 🎉`
-    : 'Hola! Quiero cotizar una invitación digital 🎉';
+  const message = mensajeLibre
+    ? mensajeLibre
+    : invitationTitle
+      ? `Hola! Quiero la ${tipoInvitacion} "${invitationTitle}"${detalle ? ` (${detalle})` : ''} 🎉`
+      : 'Hola! Quiero cotizar una invitación digital 🎉';
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
