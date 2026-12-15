@@ -23,7 +23,11 @@ const vacio = {
 };
 ---
 
-<BaseLayout title={rubro.seo.title} description={rubro.seo.description}>
+<BaseLayout
+	title={rubro.seo.title}
+	description={rubro.seo.description}
+	tema={rubro.tema}
+>
 	<Header actual={rubro.slug} />
 	<main>
 		<Hero

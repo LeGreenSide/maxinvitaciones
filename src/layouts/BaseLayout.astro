@@ -6,20 +6,26 @@ interface Props {
     title?: string;
     description?: string;
     image?: string;
+    tema?: { papel: string; papelCalido: string; acento: string };
 }
 
 const {
     title = "Invitaciones digitales animadas | Max Invitaciones",
     description = "Invitaciones digitales animadas para cumpleaños, revelación de sexo y baby shower. Las personalizamos con tus datos y te llegan por WhatsApp.",
     image = "/max_invi.png",
+    tema,
 } = Astro.props;
+
+const estiloTema = tema
+    ? `--color-papel: ${tema.papel}; --color-papel-calido: ${tema.papelCalido}; --color-acento: ${tema.acento};`
+    : undefined;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth" style={estiloTema}>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,7 +35,7 @@ const ogImageURL = new URL(image, Astro.site);
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#faf4ea" />
+        <meta name="theme-color" content={tema?.papel ?? "#faf4ea"} />
 
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />

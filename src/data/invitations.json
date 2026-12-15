@@ -22,6 +22,28 @@
     "bgColor": "#142060"
   },
   {
+    "id": "baby-shower-conejita-jardin",
+    "rubro": "baby-shower",
+    "title": "Conejita en el jardín",
+    "description": "En nuestro jardín florece una ilusión: flores, mariposas y una conejita tierna.",
+    "category": "tierno",
+    "tipo": "dulceEspera",
+    "video": "/videos/baby-shower-conejita-jardin.mp4",
+    "poster": "/videos/baby-shower-conejita-jardin.jpg",
+    "bgColor": "#e8c4cc"
+  },
+  {
+    "id": "baby-shower-osito-luna",
+    "rubro": "baby-shower",
+    "title": "Osito de la luna",
+    "description": "Un angelito viene en camino: un osito, la luna y estrellas sobre la cuna.",
+    "category": "tierno",
+    "tipo": "dulceEspera",
+    "video": "/videos/baby-shower-osito-luna.mp4",
+    "poster": "/videos/baby-shower-osito-luna.jpg",
+    "bgColor": "#1f4a55"
+  },
+  {
     "id": "minecraft-benja",
     "rubro": "cumpleanos",
     "title": "Minecraft",

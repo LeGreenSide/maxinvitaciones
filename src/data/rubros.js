@@ -22,6 +22,7 @@ export const RUBROS = [
                 'Invitaciones de cumpleaños animadas, personalizadas con los datos de la fiesta. Podemos ilustrar al cumpleañero desde su foto. Te llega por WhatsApp.',
         },
         color: '#f2a03c',
+        tema: { papel: '#fff4e2', papelCalido: '#fbe2bb', acento: '#f2a03c' },
     },
     {
         slug: 'revelacion-de-sexo',
@@ -45,6 +46,7 @@ export const RUBROS = [
                 'Invitaciones animadas para tu revelación de sexo: ¿niña o niño? Las personalizamos con sus nombres, fecha y lugar. $3.000, te llega por WhatsApp.',
         },
         color: '#f0567b',
+        tema: { papel: '#f8eff8', papelCalido: '#ecdbf0', acento: '#f4abc9' },
     },
     {
         slug: 'baby-shower',
@@ -60,13 +62,14 @@ export const RUBROS = [
         tarifas: ['dulceEspera'],
         alt: 'Invitación de baby shower',
         mensaje: 'invitación de baby shower',
-        destacadas: [],
+        destacadas: ['baby-shower-conejita-jardin', 'baby-shower-osito-luna'],
         seo: {
             title: 'Invitaciones digitales para baby shower | Max Invitaciones',
             description:
                 'Invitaciones animadas para baby shower, personalizadas con nombres, fecha, lugar y lista de regalos. $3.000, te llega por WhatsApp.',
         },
         color: '#2fb79b',
+        tema: { papel: '#edf6f2', papelCalido: '#d6ebe1', acento: '#9fd8c1' },
     },
 ];
 
