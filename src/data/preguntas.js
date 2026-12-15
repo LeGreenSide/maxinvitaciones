@@ -10,7 +10,7 @@ export const PREGUNTAS = [
     },
     {
         pregunta: '¿Cómo pago?',
-        respuesta: 'En Chile, por transferencia. Desde otro país, con PayPal. Revelación y baby shower cuestan USD 3.',
+        respuesta: 'En Chile, por transferencia. Desde otro país, con PayPal.',
     },
     {
         pregunta: '¿Se paga antes o después?',
