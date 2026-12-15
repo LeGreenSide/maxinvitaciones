@@ -1,6 +1,12 @@
 ---
 import "../styles/global.css";
 import BackgroundDecor from "../components/BackgroundDecor.astro";
+import OrderDialog from "../components/OrderDialog.jsx";
+import { RUBROS } from "../data/rubros.js";
+
+const camposPorRubro = Object.fromEntries(
+    RUBROS.map((r) => [r.slug, { campos: r.campos }]),
+);
 
 interface Props {
     title?: string;
@@ -70,6 +76,7 @@ const ogImageURL = new URL(image, Astro.site);
     </head>
     <body class="bg-papel text-tinta antialiased">
         <BackgroundDecor />
+        <OrderDialog rubros={camposPorRubro} client:idle />
         <div class="relative z-10">
             <slot />
         </div>

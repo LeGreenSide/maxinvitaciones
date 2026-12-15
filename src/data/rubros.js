@@ -15,6 +15,10 @@ export const RUBROS = [
         tarifas: ['completa', 'simple'],
         alt: 'Invitación de cumpleaños',
         mensaje: 'invitación de cumpleaños',
+        campos: [
+            { id: 'festejado', label: 'Nombre del cumpleañero/a', requerido: true, placeholder: 'Benja' },
+            { id: 'edad', label: 'Edad que cumple', tipo: 'number', placeholder: '7' },
+        ],
         destacadas: ['plim-plim', 'real-madrid', 'kpop-martina'],
         seo: {
             title: 'Invitaciones digitales para cumpleaños | Max Invitaciones',
@@ -39,6 +43,9 @@ export const RUBROS = [
         tarifas: ['dulceEspera'],
         alt: 'Invitación de revelación de sexo',
         mensaje: 'invitación de revelación',
+        campos: [
+            { id: 'papas', label: 'Nombres de los papás', requerido: true, placeholder: 'Vale y Nico' },
+        ],
         destacadas: ['revelacion-osito-aviador', 'revelacion-pajarito-sabe'],
         seo: {
             title: 'Invitaciones digitales para revelación de sexo | Max Invitaciones',
@@ -62,6 +69,11 @@ export const RUBROS = [
         tarifas: ['dulceEspera'],
         alt: 'Invitación de baby shower',
         mensaje: 'invitación de baby shower',
+        campos: [
+            { id: 'mama', label: 'Nombre de la mamá', requerido: true, placeholder: 'Camila' },
+            { id: 'bebe', label: 'Nombre del bebé (si ya lo eligieron)', placeholder: 'Violeta' },
+            { id: 'regalos', label: 'Link a la lista de regalos (opcional)', tipo: 'url', placeholder: 'https://…' },
+        ],
         destacadas: ['baby-shower-conejita-jardin', 'baby-shower-osito-luna'],
         seo: {
             title: 'Invitaciones digitales para baby shower | Max Invitaciones',

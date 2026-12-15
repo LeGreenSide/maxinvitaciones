@@ -3,6 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import HowItWorks from "../components/HowItWorks.astro";
+import Preguntas from "../components/Preguntas.astro";
+import Testimonios from "../components/Testimonios.astro";
 import Footer from "../components/Footer.astro";
 import InvitationsList from "../components/InvitationsList.jsx";
 import { RUBROS, CATEGORIAS, invitacionesDe } from "../data/rubros.js";
@@ -75,6 +77,8 @@ const vacio = {
 			/>
 		</section>
 		<HowItWorks />
+		<Testimonios />
+		<Preguntas />
 	</main>
 	<Footer />
 </BaseLayout>

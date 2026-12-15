@@ -1,3 +1,5 @@
+import { linkWhatsApp } from '../data/contacto.js';
+
 const WhatsAppButton = ({
   invitationTitle,
   detalle,
@@ -7,21 +9,28 @@ const WhatsAppButton = ({
   compact = false,
   label,
   className = '',
+  pedido,
 }) => {
-  const phoneNumber = '56987401906';
   const message = mensajeLibre
     ? mensajeLibre
     : invitationTitle
       ? `Hola! Quiero la ${tipoInvitacion} "${invitationTitle}"${detalle ? ` (${detalle})` : ''} 🎉`
       : 'Hola! Quiero cotizar una invitación digital 🎉';
 
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = linkWhatsApp(message);
+
+  const abrirFormulario = (e) => {
+    if (!pedido || !window.__formularioPedido) return;
+    e.preventDefault();
+    document.dispatchEvent(new CustomEvent('pedir-invitacion', { detail: pedido }));
+  };
 
   return (
     <a
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={abrirFormulario}
       className={`inline-flex items-center gap-2 rounded-full bg-linear-to-b from-[#12b05a] to-[#0b8a45] font-semibold text-white shadow-[0_4px_12px_rgba(18,176,90,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:from-[#26e084] hover:to-[#12b05a] hover:shadow-[0_10px_24px_rgba(18,176,90,0.55)] active:translate-y-0 ${
         compact
           ? 'h-11 px-4 text-[13px] sm:h-12 sm:text-[15px] lg:h-[52px] lg:text-[17px]'

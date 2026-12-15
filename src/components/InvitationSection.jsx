@@ -246,6 +246,12 @@ const InvitationSection = ({
                     <WhatsAppButton
                         invitationTitle={data.title}
                         tipoInvitacion={mensaje}
+                        pedido={{
+                            titulo: data.title,
+                            rubro: data.rubro,
+                            precio: precio ? precio.precio : null,
+                            mensaje,
+                        }}
                         detalle={precio ? precio.precio : null}
                         compact
                         className="w-full justify-center @min-[12rem]:w-auto"
