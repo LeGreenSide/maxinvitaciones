@@ -143,6 +143,17 @@
     "bgColor": "#a6a39b"
   },
   {
+    "id": "barcelona",
+    "rubro": "cumpleanos",
+    "title": "FC Barcelona",
+    "description": "¡Força Barça! Más que un club: el pequeño culé cumple.",
+    "category": "futbol",
+    "tipo": "completa",
+    "video": "/videos/barcelona.mp4",
+    "poster": "/videos/barcelona.jpg",
+    "bgColor": "#2f3a63"
+  },
+  {
     "id": "blaze",
     "rubro": "cumpleanos",
     "title": "Blaze and the Monster Machines",
