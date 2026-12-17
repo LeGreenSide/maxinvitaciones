@@ -44,6 +44,17 @@
     "bgColor": "#1f4a55"
   },
   {
+    "id": "baby-shower-ovillo-de-amor",
+    "rubro": "baby-shower",
+    "title": "Ovillo de amor",
+    "description": "Con hilitos de amor tejemos su llegada: una gatita tejida y sus ovillos de colores.",
+    "category": "tierno",
+    "tipo": "dulceEspera",
+    "video": "/videos/baby-shower-ovillo-de-amor.mp4",
+    "poster": "/videos/baby-shower-ovillo-de-amor.jpg",
+    "bgColor": "#8d7bab"
+  },
+  {
     "id": "minecraft-benja",
     "rubro": "cumpleanos",
     "title": "Minecraft",
